@@ -1,0 +1,10 @@
+@use '../abstract/variables' as *;
+
+.muted {
+  color: $color-muted;
+}
+
+.row {
+  display: flex;
+  gap: .8rem;
+}

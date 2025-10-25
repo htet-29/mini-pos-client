@@ -15,8 +15,10 @@ export default defineConfig({
       scss: {
         additionalData: `
           @use "@/scss/base/_base.scss" as *;
+          @use "@/scss/base/_utilities.scss" as *;
           @use "@/scss/abstract/_variables.scss" as *;
           @use "@/scss/abstract/_mixins.scss" as *;
+          @use "@/scss/components/_button.scss" as *;
         `
       }
     }

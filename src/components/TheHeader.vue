@@ -8,9 +8,9 @@
       alt="logo" />
     <h1>Minimart POS — Dashboard</h1>
     <div>
-      <button onclick="exportAllJSON()">Export JSON</button>
-      <button onclick="importJSONPrompt()">Import JSON</button>
-      <button onclick="resetAll()">Reset</button>
+      <button class="btn">Export JSON</button>
+      <button class="btn">Import JSON</button>
+      <button class="btn">Reset</button>
     </div>
   </header>
 </template>
@@ -42,18 +42,13 @@ header {
     gap: 8px;
   }
 
-  button {
-    background: $color-accent;
-    color: $color-white;
-    border: 0;
-    padding: .8rem 1.2rem;
-    cursor: pointer;
+  .btn {
     @include small;
 
     &:last-child {
-      background: #ffe9e9;
-      color: #9b1c1c;
+      @include danger;
     }
   }
 }
+
 </style>
