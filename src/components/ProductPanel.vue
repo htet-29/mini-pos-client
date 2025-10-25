@@ -2,29 +2,26 @@
 import { reactive, ref, computed } from 'vue'
 import { useProductStore } from '@/stores/product'
 import { formatNumber } from '@/utils/format'
-import Pagination from './Pagination.vue'
+import PaginationBar from './PaginationBar.vue'
 
 const productStore = useProductStore()
-const form = reactive({ name: '', price: '', cost: '', sku: ''})
+const form = reactive({ name: '', price: '', cost: '', sku: '' })
 const error = ref('')
 const page = ref(1)
-const perPage = 4;
+const perPage = 4
 const items = computed(() => productStore.items)
 const paged = computed(() => {
-  if (productStore.items.length == perPage) {
-    page.value = 1
-  }
   const start = (page.value - 1) * perPage
-  return items.value.slice(start, start+perPage)
+  return items.value.slice(start, start + perPage)
 })
 
 function onAdd() {
-  error.value='';
+  error.value = ''
   try {
     productStore.addProduct(form)
     clear()
   } catch (e) {
-    error.value = e.issues ? e.issues.map(i=>i.message).join(', ') : e.message
+    error.value = e.issues ? e.issues.map((i) => i.message).join(', ') : e.message
   }
 }
 
@@ -37,8 +34,10 @@ function clear() {
 
 function del(id) {
   if (confirm('Delete product?')) productStore.deleteProduct(id)
+  if (productStore.items.length == perPage) {
+    page.value = 1
+  }
 }
-
 </script>
 <template>
   <div class="card">
@@ -46,19 +45,19 @@ function del(id) {
     <form @submit.prevent="onAdd">
       <div>
         <label for="name">Name</label>
-        <input type="text" id="name" v-model.trim="form.name" required>
+        <input type="text" id="name" v-model.trim="form.name" required />
       </div>
       <div>
         <label for="price">Price (selling)</label>
-        <input type="number" id="price" step="1" v-model.trim="form.price" required>
+        <input type="number" id="price" step="1" v-model.trim="form.price" required />
       </div>
       <div>
         <label for="cost">Cost (purchase)</label>
-        <input type="number" id="cost" step="1" v-model.trim="form.cost" required>
+        <input type="number" id="cost" step="1" v-model.trim="form.cost" required />
       </div>
       <div>
         <label for="code">SKU / Code</label>
-        <input type="text" id="code" v-model.trim="form.sku">
+        <input type="text" id="code" v-model.trim="form.sku" />
       </div>
       <div class="row">
         <button type="submit" class="btn">Add product</button>
@@ -89,62 +88,61 @@ function del(id) {
         </tbody>
       </table>
     </div>
-    <Pagination v-model="page" :total="items.length" :per-page="perPage"/>
+    <PaginationBar v-model="page" :total="items.length" :per-page="perPage" />
   </div>
 </template>
 
 <style lang="scss">
-  .card {
-    @include card;
+.card {
+  @include card;
 
-    label {
-      display: block;
+  label {
+    display: block;
+    font-size: 1.3rem;
+    color: $color-muted;
+    margin-bottom: 0.6rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #e6eef2;
+    border-radius: 0.6rem;
+    font-size: 1.4rem;
+  }
+
+  .row {
+    margin-top: 0.8rem;
+
+    .btn:last-child {
+      @include small;
+    }
+  }
+}
+
+hr {
+  margin-block: 0.8rem;
+}
+
+.product-table {
+  height: 23rem;
+  overflow: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #eef2f6;
+      text-align: left;
       font-size: 1.3rem;
-      color: $color-muted;
-      margin-bottom: .6rem;
     }
 
-    input {
-      width: 100%;
-      padding: .8rem;
-      border: 1px solid #e6eef2;
-      border-radius: .6rem;
-      font-size: 1.4rem;
-    }
-
-    .row {
-      margin-top: .8rem;
-
-      .btn:last-child {
-        @include small;
-      }
+    .btn {
+      @include small;
     }
   }
-
-  hr {
-    margin-block: .8rem;
-  }
-
-  .product-table {
-    height: 23rem;
-    overflow: auto;
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-
-      th,
-      td {
-        padding: .8rem;
-        border-bottom: 1px solid #eef2f6;
-        text-align: left;
-        font-size: 1.3rem;
-      }
-
-      .btn {
-        @include small;
-      }
-    }
-  }
-
+}
 </style>
