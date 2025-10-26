@@ -1,4 +1,5 @@
 @use '../abstract/variables' as *;
+@use '../abstract/mixins' as *;
 
 .muted {
   color: $color-muted;
@@ -6,5 +7,13 @@
 
 .row {
   display: flex;
-  gap: .8rem;
+  gap: 0.8rem;
+}
+
+.error {
+  @include danger;
+  font-size: 2rem;
+  margin-block: 1.8rem;
+  padding: 1.8rem;
+  border-radius: 0.8rem;
 }
